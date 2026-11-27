@@ -3,469 +3,444 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>工具站 · 文件图片处理</title>
+<title>办公工具箱 · 本地版</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
 <style>
-*{box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f4f5f7;color:#222;line-height:1.6}
-header{background:#1a73e8;color:#fff;padding:18px 16px}
-header h1{margin:0;font-size:20px}
-header p{margin:6px 0 0;font-size:13px;opacity:.92}
-.note{max-width:960px;margin:12px auto 0;padding:10px 14px;background:#e8f0fe;border:1px solid #c2d7ff;border-radius:8px;font-size:13px}
-.tabs{max-width:960px;margin:12px auto 0;padding:0 12px;display:flex;flex-wrap:wrap;gap:8px}
-.tab-btn{border:1px solid #ccc;background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
-.tab-btn.active{background:#1a73e8;color:#fff;border-color:#1a73e8}
-main{max-width:960px;margin:12px auto 40px;padding:0 12px}
-.tool-panel{display:none;background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:16px}
-.tool-panel.active{display:block}
-.tool-panel h2{margin:0 0 8px;font-size:18px}
-.tool-panel p.desc{margin:0 0 12px;color:#666;font-size:13px}
-.drop{border:2px dashed #9db8e8;border-radius:8px;padding:18px;text-align:center;color:#555;background:#fafbff;cursor:pointer}
-.drop.over{border-color:#1a73e8;background:#e8f0fe}
-.drop input{display:none}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
-.row label{font-size:14px}
-input[type=text],select{padding:8px;border:1px solid #ccc;border-radius:6px;font-size:14px}
-input[type=range]{width:180px}
-button{padding:9px 16px;border:0;border-radius:6px;background:#1a73e8;color:#fff;font-size:14px;cursor:pointer}
-button:disabled{background:#aaa;cursor:not-allowed}
-button.secondary{background:#5f6368}
-button.small{padding:6px 10px;font-size:13px}
-.info{font-size:13px;color:#333;background:#f8f9fa;border:1px solid #eee;border-radius:6px;padding:10px;white-space:pre-wrap;word-break:break-all}
-.preview{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0}
-.preview figure{margin:0;flex:1 1 220px}
-.preview img{max-width:100%;max-height:320px;border:1px solid #ddd;border-radius:6px;background:#fff}
-.preview figcaption{font-size:13px;color:#666;margin-top:4px}
-.hash{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all;background:#f8f9fa;padding:10px;border-radius:6px;border:1px solid #eee}
-.pos-grid{display:grid;grid-template-columns:repeat(3,44px);gap:4px}
-.pos-grid button{background:#e8eaed;color:#222;padding:8px 0}
-.pos-grid button.active{background:#1a73e8;color:#fff}
-footer{max-width:960px;margin:0 auto 30px;padding:0 12px;color:#888;font-size:12px;text-align:center}
+  :root{
+    --bg:#141C26; --panel:#1E2C38; --panel2:#243748; --line:#2E4252; --line2:#3A5266;
+    --lemon:#FFD447; --mint:#7BE382; --sky:#55C1FF; --pink:#FF7BAC;
+    --ink:#F4F1EA; --dim:#8FA3B5;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{min-height:100%}
+  body{
+    background:
+      radial-gradient(1100px 460px at 18% -12%, #1D2C3B 0%, transparent 62%),
+      radial-gradient(860px 440px at 92% 112%, #1B2733 0%, transparent 58%),
+      linear-gradient(180deg, #16202B 0%, #121A23 100%);
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-tap-highlight-color:transparent;
+    min-height:100vh;
+  }
+  button{font:inherit; cursor:pointer; border:none}
+  a{color:var(--sky); text-decoration:none}
+
+  .wrap{max-width:960px; margin:0 auto; padding:22px 20px 40px}
+
+  header.top{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:8px}
+  .eyebrow{
+    display:inline-block; font-size:12px; letter-spacing:.32em; color:var(--dim);
+    border:1px solid var(--line); border-radius:999px; padding:4px 10px 4px 13px; margin-bottom:10px;
+    white-space:nowrap; background:rgba(255,255,255,.02);
+  }
+  h1{font-size:clamp(24px,5vw,36px); font-weight:900; line-height:1.1;
+      text-shadow:0 5px 0 rgba(0,0,0,.35), 0 12px 26px rgba(0,0,0,.45)}
+  h1 em{font-style:normal; color:var(--lemon); display:inline-block; transform:rotate(-2deg)}
+  .badge{font-size:12px; color:var(--mint); border:1px solid rgba(123,227,130,.4); background:rgba(123,227,130,.08);
+      border-radius:999px; padding:4px 12px; white-space:nowrap; margin-top:8px; display:inline-block}
+
+  .notice{
+    margin:14px 0 4px; padding:10px 16px; border-radius:14px; font-size:13px; color:var(--dim);
+    background:var(--panel); border:1px solid var(--line); line-height:1.6;
+  }
+  .notice b{color:var(--ink)}
+
+  .cats{display:flex; gap:8px; margin:16px 0 10px; flex-wrap:wrap}
+  .cat{
+    padding:8px 16px; border-radius:999px; font-weight:700; font-size:13.5px;
+    background:var(--panel); color:var(--dim); border:1.5px solid var(--line); transition:all .15s ease;
+  }
+  .cat:hover{color:var(--ink)}
+  .cat.on{background:linear-gradient(180deg,#2A3D4E,#1C2C39); color:var(--lemon); border-color:#4A6579;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 4px 10px rgba(0,0,0,.3)}
+  .cat b{font-weight:800; opacity:.7; margin-left:4px; font-size:11px}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:10px}
+  .card{
+    background:linear-gradient(180deg,#243748,#1A2A36);
+    border:1px solid var(--line2); border-radius:16px; padding:14px 16px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.09), 0 6px 16px rgba(0,0,0,.30);
+    cursor:pointer; transition:all .15s ease; position:relative; overflow:hidden;
+    text-align:left; color:var(--ink); width:100%;
+  }
+  .card::after{content:""; position:absolute; top:0; left:10%; right:10%; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent)}
+  .card:hover{transform:translateY(-2px); border-color:#4A6579; box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 10px 22px rgba(0,0,0,.4)}
+  .card h3{font-size:15.5px; font-weight:800; margin-bottom:5px}
+  .card p{font-size:12.5px; color:var(--dim); line-height:1.5}
+  .card .tag{position:absolute; top:10px; right:10px; font-size:10px; padding:2px 7px; border-radius:999px;
+    background:rgba(255,255,255,.06); color:var(--dim); border:1px solid var(--line)}
+
+  /* ---------- 工具面板 ---------- */
+  .panel-view{display:none}
+  .panel-view.on{display:block}
+  .back{margin-bottom:14px; display:inline-flex; align-items:center; gap:6px; color:var(--dim);
+    background:var(--panel); border:1px solid var(--line); padding:7px 14px; border-radius:999px; font-size:13px; font-weight:600}
+  .back:hover{color:var(--ink)}
+  .tool-head{margin-bottom:18px}
+  .tool-head h2{font-size:24px; font-weight:900}
+  .tool-head p{color:var(--dim); font-size:13.5px; margin-top:6px; line-height:1.6}
+
+  .drop{
+    border:2px dashed var(--line2); border-radius:18px; padding:34px 20px; text-align:center;
+    color:var(--dim); background:rgba(255,255,255,.02); transition:all .15s ease; cursor:pointer;
+  }
+  .drop:hover, .drop.hot{border-color:var(--sky); background:rgba(85,193,255,.06); color:var(--ink)}
+  .drop.has{border-style:solid; border-color:var(--mint); background:rgba(123,227,130,.05)}
+  .drop .big{font-size:38px; display:block; margin-bottom:8px}
+  .drop .tip{font-size:12px; opacity:.7}
+  .flist{margin:10px 0 0; padding:0; list-style:none; text-align:left; max-height:180px; overflow:auto}
+  .flist li{display:flex; justify-content:space-between; gap:10px; padding:7px 12px; font-size:13px;
+    background:var(--panel); border:1px solid var(--line); border-radius:10px; margin-bottom:6px}
+  .flist li span:first-child{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .flist .sz{color:var(--dim); font-variant-numeric:tabular-nums}
+  .flist button{color:var(--pink); background:none; font-size:12px}
+
+  .opts{display:flex; flex-wrap:wrap; gap:10px; margin:16px 0}
+  .field{display:flex; flex-direction:column; gap:6px; min-width:130px; flex:1}
+  .field label{font-size:12px; color:var(--dim); letter-spacing:.05em}
+  .field input, .field select, .field textarea{
+    background:var(--panel2); border:1.5px solid var(--line2); color:var(--ink);
+    border-radius:10px; padding:9px 12px; font-size:14px; outline:none; width:100%;
+  }
+  .field input:focus, .field select:focus{border-color:var(--sky)}
+  .field .hint{font-size:11px; color:var(--dim)}
+  .radio-row{display:flex; gap:8px; flex-wrap:wrap}
+  .radio-row button{background:var(--panel2); border:1.5px solid var(--line2); color:var(--dim);
+    padding:8px 14px; border-radius:10px; font-size:13px; font-weight:600}
+  .radio-row button.on{color:#101B24; background:linear-gradient(180deg,#FFD447,#F5BE18); border-color:transparent; font-weight:800}
+  .chk{display:flex; align-items:center; gap:7px; font-size:13.5px; color:var(--ink); cursor:pointer; padding:6px 0}
+  .chk input{width:16px; height:16px; accent-color:var(--lemon)}
+
+  .go{
+    width:100%; padding:13px; border-radius:14px; font-weight:900; font-size:15px;
+    background:linear-gradient(180deg,#FFD447,#F5BE18); color:#231A05;
+    box-shadow:0 5px 0 rgba(120,84,0,.45), inset 0 2px 0 rgba(255,255,255,.5), 0 12px 24px rgba(0,0,0,.4);
+    transition:transform .12s ease; margin-top:4px;
+  }
+  .go:active{transform:translateY(2px)}
+  .go[disabled]{opacity:.45; cursor:default}
+
+  .result{margin-top:18px; display:none}
+  .result.on{display:block}
+  .rbox{background:var(--panel); border:1px solid var(--line2); border-radius:16px; padding:16px}
+  .rbox h4{font-size:14px; color:var(--mint); margin-bottom:10px}
+  .rbox pre{white-space:pre-wrap; word-break:break-all; font-size:12.5px; color:var(--ink);
+    background:#0F1A22; padding:12px; border-radius:10px; max-height:280px; overflow:auto; font-family:ui-monospace,Consolas,monospace}
+  .rbtns{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
+  .rbtns a{display:inline-block; padding:10px 18px; border-radius:12px; font-weight:800; font-size:13.5px;
+    background:linear-gradient(180deg,#FF9DC0,#FF7BAC); color:#3A1220; box-shadow:0 4px 0 rgba(0,0,0,.3), inset 0 2px 0 rgba(255,255,255,.35)}
+  .rbtns .secondary{background:var(--panel2); color:var(--ink); border:1.5px solid var(--line2); box-shadow:none}
+  table.kv{width:100%; border-collapse:collapse; font-size:13px}
+  table.kv td{padding:6px 10px; border-bottom:1px dashed var(--line)}
+  table.kv td:first-child{color:var(--dim); width:130px}
+
+  .err{margin-top:14px; display:none; background:rgba(255,107,107,.1); border:1px solid rgba(255,107,107,.4);
+    color:#FFB3B3; border-radius:12px; padding:12px 16px; font-size:13.5px; line-height:1.5}
+  .err.on{display:block}
+  .busy{margin-top:14px; display:none; color:var(--dim); font-size:13px}
+  .busy.on{display:block}
+  .spin{display:inline-block; width:13px; height:13px; border:2px solid var(--dim); border-top-color:var(--lemon);
+    border-radius:50%; animation:spin .8s linear infinite; vertical-align:-2px; margin-right:7px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  footer{margin-top:26px; text-align:center; color:var(--dim); font-size:12px; line-height:1.8}
+  :focus-visible{outline:3px solid var(--lemon); outline-offset:2px; border-radius:6px}
 </style>
 </head>
 <body>
-<header>
-  <h1>工具站 · 文件图片处理</h1>
-  <p>图片压缩 / 格式转换 / 改尺寸 / 旋转翻转 / 文字水印 / 文件校验</p>
-</header>
-<div class="note">🔒 所有处理都在浏览器本地完成（Canvas / crypto.subtle），文件不会上传到任何服务器。页面加载后断网也能用。</div>
+<div class="wrap">
 
-<nav class="tabs" id="tabs">
-  <button class="tab-btn active" data-target="tool-compress">图片压缩</button>
-  <button class="tab-btn" data-target="tool-convert">格式转换</button>
-  <button class="tab-btn" data-target="tool-resize">改尺寸 / 裁比例</button>
-  <button class="tab-btn" data-target="tool-rotate">旋转翻转</button>
-  <button class="tab-btn" data-target="tool-watermark">文字水印</button>
-  <button class="tab-btn" data-target="tool-hash">文件校验</button>
-</nav>
+  <header class="top">
+    <div>
+      <span class="eyebrow">本地部署 · 数据不出机器</span>
+      <h1>办公<em>工具箱</em></h1>
+      <span class="badge">文件处理 · 全部在本地后端完成，不经公网</span>
+    </div>
+  </header>
 
-<main>
-<!-- 1 压缩 -->
-<section class="tool-panel active" id="tool-compress">
-  <h2>图片压缩</h2>
-  <p class="desc">调低质量、换更省空间的格式（WebP 通常最小）。原图不会被修改。</p>
-  <div class="drop" id="c-drop">点击选择图片，或拖放图片到这里<input type="file" id="c-file" accept="image/*"></div>
-  <div class="row"><label>质量 <input type="range" id="c-quality" min="0.1" max="1" step="0.05" value="0.8"> <span id="c-quality-val">0.80</span></label>
-  <label>输出格式 <select id="c-format"><option value="image/jpeg">JPG</option><option value="image/webp" selected>WebP</option><option value="image/png">PNG</option></select></label>
-  <button id="c-process">压缩</button></div>
-  <div class="info" id="c-info">未选择文件</div>
-  <div class="preview"><figure><img id="c-preview" alt="原图预览"><figcaption>原图</figcaption></figure><figure><img id="c-result" alt="压缩后预览"><figcaption>压缩后</figcaption></figure></div>
-  <div class="info" id="c-result-info"></div>
-  <div class="row"><button id="c-download" disabled>下载压缩后图片</button></div>
-</section>
-
-<!-- 2 转换 -->
-<section class="tool-panel" id="tool-convert">
-  <h2>格式转换</h2>
-  <p class="desc">PNG / JPG / WebP 互转。转 JPG 时透明区域会以白色填充。</p>
-  <div class="drop" id="f-drop">点击选择图片，或拖放图片到这里<input type="file" id="f-file" accept="image/*"></div>
-  <div class="row"><label>目标格式 <select id="f-target"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp" selected>WebP</option></select></label>
-  <button id="f-convert">转换</button></div>
-  <div class="info" id="f-info">未选择文件</div>
-  <div class="preview"><figure><img id="f-preview" alt="原图预览"><figcaption>原图</figcaption></figure><figure><img id="f-result" alt="转换后预览"><figcaption>转换后</figcaption></figure></div>
-  <div class="info" id="f-result-info"></div>
-  <div class="row"><button id="f-download" disabled>下载转换后图片</button></div>
-</section>
-
-<!-- 3 尺寸 -->
-<section class="tool-panel" id="tool-resize">
-  <h2>改尺寸 / 裁比例</h2>
-  <p class="desc">预设比例：9:16 适合抖音 / 小红书竖屏。覆盖裁切会居中裁掉多余部分；完整缩放会留白（白底）。</p>
-  <div class="drop" id="r-drop">点击选择图片，或拖放图片到这里<input type="file" id="r-file" accept="image/*"></div>
-  <div class="row">
-    <label>比例 <select id="r-ratio"><option value="orig">原比例</option><option value="9:16">9:16 竖屏</option><option value="1:1">1:1</option><option value="16:9">16:9</option><option value="3:4">3:4</option><option value="4:3">4:3</option></select></label>
-    <label>宽 <input type="text" id="r-width" placeholder="如 1080" size="8"></label>
-    <label>高 <input type="text" id="r-height" placeholder="如 1920" size="8"></label>
-    <label>模式 <select id="r-mode"><option value="cover">覆盖裁切</option><option value="contain">完整缩放（白底）</option></select></label>
-    <button id="r-process">处理</button>
+  <div class="notice">
+    ✅ 前后端都在你自己的机器上跑（启动 <b>server.py</b> 后访问本页）——文件不会上传到任何公网服务。
+    音视频剪辑依赖服务器装有 <b>ffmpeg</b>；二维码依赖 <b>segno</b>（缺了会在调用时提示）。
   </div>
-  <div class="info" id="r-info">未选择文件；留空宽高时按原图最长边等比处理。</div>
-  <div class="preview"><figure><img id="r-preview" alt="原图预览"><figcaption>原图</figcaption></figure><figure><img id="r-result" alt="处理后预览"><figcaption>处理后</figcaption></figure></div>
-  <div class="info" id="r-result-info"></div>
-  <div class="row"><button id="r-download" disabled>下载处理后图片</button></div>
-</section>
 
-<!-- 4 旋转 -->
-<section class="tool-panel" id="tool-rotate">
-  <h2>旋转翻转</h2>
-  <p class="desc">每次点按都会在当前状态上继续旋转 / 翻转，可反复叠加，点“重置”回到原图。</p>
-  <div class="drop" id="t-drop">点击选择图片，或拖放图片到这里<input type="file" id="t-file" accept="image/*"></div>
-  <div class="row">
-    <button id="t-rot90">顺时针 90°</button>
-    <button id="t-rot180">180°</button>
-    <button id="t-rot270">逆时针 90°</button>
-    <button id="t-flip-h" class="secondary">水平翻转</button>
-    <button id="t-flip-v" class="secondary">垂直翻转</button>
-    <button id="t-reset" class="secondary">重置</button>
+  <!-- 首页：分类 + 工具卡 -->
+  <div id="homeView">
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="grid"></div>
   </div>
-  <div class="info" id="t-info">未选择文件</div>
-  <div class="preview"><figure><img id="t-preview" alt="原图预览"><figcaption>原图</figcaption></figure><figure><img id="t-result" alt="处理后预览"><figcaption>处理后</figcaption></figure></div>
-  <div class="info" id="t-result-info"></div>
-  <div class="row"><button id="t-download" disabled>下载处理后图片</button></div>
-</section>
 
-<!-- 5 水印 -->
-<section class="tool-panel" id="tool-watermark">
-  <h2>文字水印</h2>
-  <p class="desc">在图片上加一行文字水印，位置点九宫格选择。</p>
-  <div class="drop" id="w-drop">点击选择图片，或拖放图片到这里<input type="file" id="w-file" accept="image/*"></div>
-  <div class="row"><label>水印文字 <input type="text" id="w-text" value="工具站" size="16"></label>
-  <label>颜色 <input type="color" id="w-color" value="#ffffff"></label></div>
-  <div class="row"><label>字号 <input type="range" id="w-size" min="16" max="120" step="2" value="48"> <span id="w-size-val">48px</span></label>
-  <label>不透明度 <input type="range" id="w-opacity" min="0.1" max="1" step="0.05" value="0.7"> <span id="w-opacity-val">0.70</span></label>
-  <button id="w-process">加水印</button></div>
-  <div class="row"><span>位置</span><div class="pos-grid" id="w-pos-grid">
-    <button type="button" class="w-pos-btn" data-pos="tl">↖</button><button type="button" class="w-pos-btn" data-pos="tc">↑</button><button type="button" class="w-pos-btn" data-pos="tr">↗</button>
-    <button type="button" class="w-pos-btn" data-pos="ml">←</button><button type="button" class="w-pos-btn" data-pos="mc">中心</button><button type="button" class="w-pos-btn" data-pos="mr">→</button>
-    <button type="button" class="w-pos-btn" data-pos="bl">↙</button><button type="button" class="w-pos-btn" data-pos="bc">↓</button><button type="button" class="w-pos-btn active" data-pos="br">↘</button>
-  </div></div>
-  <div class="info" id="w-info">未选择文件；默认右下角。</div>
-  <div class="preview"><figure><img id="w-preview" alt="原图预览"><figcaption>原图</figcaption></figure><figure><img id="w-result" alt="加水印后预览"><figcaption>加水印后</figcaption></figure></div>
-  <div class="info" id="w-result-info"></div>
-  <div class="row"><button id="w-download" disabled>下载加水印图片</button></div>
-</section>
+  <!-- 工具页 -->
+  <div id="toolView" class="panel-view">
+    <button class="back" id="btnBack">← 返回工具列表</button>
+    <div class="tool-head"><h2 id="toolName"></h2><p id="toolDesc"></p></div>
+    <div id="toolBody"></div>
+    <button class="go" id="btnGo">开始处理</button>
+    <div class="busy" id="busy"><span class="spin"></span>处理中…</div>
+    <div class="err" id="err"></div>
+    <div class="result" id="result"><div class="rbox" id="rbox"></div></div>
+  </div>
 
-<!-- 6 校验 -->
-<section class="tool-panel" id="tool-hash">
-  <h2>文件校验</h2>
-  <p class="desc">算任意文件的 SHA-256 / SHA-1，用于核对下载是否完整、两个文件是否相同。图片还会显示宽高和格式。非图片文件也能算哈希。</p>
-  <div class="drop" id="h-drop">点击选择任意文件，或拖放文件到这里<input type="file" id="h-file"></div>
-  <div class="row"><button id="h-compute">计算哈希</button></div>
-  <div class="info" id="h-info">未选择文件</div>
-  <div class="info" id="h-imginfo"></div>
-  <div class="row"><span>SHA-256</span><button id="h-copy256" class="small secondary">复制</button></div>
-  <div class="hash" id="h-sha256">—</div>
-  <div class="row"><span>SHA-1</span><button id="h-copy1" class="small secondary">复制</button></div>
-  <div class="hash" id="h-sha1">—</div>
-</section>
-</main>
-<footer>工具站 · 文件图片处理 — 本地处理，不上传文件。</footer>
+  <footer>
+    本地服务 · python server.py → http://127.0.0.1:8768/<br>
+    依赖：FastAPI / PyMuPDF / pikepdf / Pillow（音视频另需 ffmpeg）
+  </footer>
+</div>
 
 <script>
-"use strict";
-// ---------- tabs ----------
-document.querySelectorAll(".tab-btn").forEach(function(btn){
-  btn.addEventListener("click", function(){
-    document.querySelectorAll(".tab-btn").forEach(function(b){b.classList.remove("active");});
-    document.querySelectorAll(".tool-panel").forEach(function(p){p.classList.remove("active");});
-    btn.classList.add("active");
-    document.getElementById(btn.dataset.target).classList.add("active");
-  });
-});
-// ---------- helpers ----------
-function fmtSize(n){
-  if(n<1024) return n+" B";
-  if(n<1024*1024) return (n/1024).toFixed(1)+" KB";
-  return (n/1024/1024).toFixed(2)+" MB";
-}
-function loadImage(file){
-  return new Promise(function(res, rej){
-    var url = URL.createObjectURL(file);
-    var img = new Image();
-    img.onload = function(){ URL.revokeObjectURL(url); res(img); };
-    img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error("无法读取图片")); };
-    img.src = url;
-  });
-}
-function capSize(w, h, max){
-  max = max || 4096;
-  if(Math.max(w, h) <= max) return [w, h];
-  var s = max / Math.max(w, h);
-  return [Math.round(w*s), Math.round(h*s)];
-}
-function fileInfo(file, img){
-  var s = "文件名：" + file.name + "\n大小：" + fmtSize(file.size) + "（" + file.size + " 字节）\n类型：" + (file.type || "未知");
-  if(img) s += "\n尺寸：" + img.naturalWidth + " × " + img.naturalHeight;
-  return s;
-}
-function downloadBlob(blob, name){
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  document.body.appendChild(a); a.click();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
-}
-function extFor(mime){ return mime==="image/png" ? "png" : mime==="image/webp" ? "webp" : "jpg"; }
-function outName(file, suffix, mime){
-  var base = file.name.replace(/\.[^.]+$/, "");
-  return base + suffix + "." + extFor(mime);
-}
-function canvasToBlob(canvas, mime, quality){
-  return new Promise(function(res){ canvas.toBlob(function(b){ res(b); }, mime, quality); });
-}
-function setupDrop(dropId, inputId, onFile){
-  var drop = document.getElementById(dropId), input = document.getElementById(inputId);
-  drop.addEventListener("click", function(){ input.click(); });
-  input.addEventListener("change", function(){ if(input.files[0]) onFile(input.files[0]); });
-  ["dragover","dragenter"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
-  ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
-  drop.addEventListener("drop", function(e){ if(e.dataTransfer.files[0]) onFile(e.dataTransfer.files[0]); });
-}
-function drawWhiteBg(ctx, w, h, mime){
-  if(mime === "image/jpeg"){ ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); }
-}
-function setPreview(imgEl, blob){ imgEl.src = URL.createObjectURL(blob); }
+'use strict';
+const $ = s => document.querySelector(s);
+const TOOLS = [
+  {id:'pdf-merge', cat:'PDF', name:'PDF 合并', desc:'多个 PDF 合成一个，按加入顺序', multi:true},
+  {id:'pdf-split', cat:'PDF', name:'PDF 拆分', desc:'每页拆成一个 PDF，打包 zip', single:true},
+  {id:'pdf-extract', cat:'PDF', name:'PDF 提取页', desc:'页码范围如 1-3,5,8-9 抽成新 PDF', single:true, pages:true},
+  {id:'pdf-rotate', cat:'PDF', name:'PDF 旋转', desc:'全部页旋转 90/180/270 度', single:true, rotate:true},
+  {id:'pdf-compress', cat:'PDF', name:'PDF 压缩', desc:'重采样压小体积（三档质量）', single:true, quality:true},
+  {id:'pdf-decrypt', cat:'PDF', name:'PDF 解密', desc:'输入打开密码，另存无密码副本', single:true, password:true},
+  {id:'pdf-encrypt', cat:'PDF', name:'PDF 加密', desc:'设置打开密码（AES-256）', single:true, password:true, pwLabel:'设置密码'},
+  {id:'pdf-info', cat:'PDF', name:'PDF 信息', desc:'页数/尺寸/加密/元数据', single:true, info:true},
+  {id:'img2pdf', cat:'转换', name:'图片 → PDF', desc:'多张图片合成一个 PDF', multi:true},
+  {id:'pdf2img', cat:'转换', name:'PDF → 图片', desc:'每页导出 PNG（可选 DPI）', single:true, dpi:true, passwordOpt:true},
+  {id:'img-convert', cat:'转换', name:'图片格式转换', desc:'JPG/PNG/WebP/BMP 互转', single:true, imgfmt:true, quality:true},
+  {id:'img-resize', cat:'转换', name:'图片缩放', desc:'按宽度等比缩放', single:true, width:true},
+  {id:'img-compress', cat:'压缩', name:'图片压缩', desc:'降分辨率与质量', single:true, imgquality:true, maxw:true},
+  {id:'zip-pack', cat:'压缩', name:'打包 ZIP', desc:'多文件打 zip（可选密码）', multi:true, passwordOpt:true},
+  {id:'zip-unpack', cat:'压缩', name:'解压 ZIP', desc:'解包 zip（支持密码）', single:true, passwordOpt:true},
+  {id:'txt-merge', cat:'文本', name:'文本合并', desc:'多文本合并为一个', multi:true},
+  {id:'txt-convert', cat:'文本', name:'文本格式转换', desc:'CSV→JSON / JSON→CSV / CSV→MD', single:true, txtfmt:true},
+  {id:'txt-encode', cat:'文本', name:'编码转换', desc:'UTF-8 / GBK / UTF-16 互转', single:true, encode:true},
+  {id:'txt-clean', cat:'文本', name:'文本清洗', desc:'去空行/去重复/去空白/全角转半角', single:true, clean:true},
+  {id:'txt-count', cat:'文本', name:'字数统计', desc:'字符/词/行/段落与阅读时长', single:true, info:true},
+  {id:'pass-gen', cat:'实用', name:'密码生成', desc:'随机强密码', nofile:true, passgen:true},
+  {id:'hash-gen', cat:'实用', name:'文件哈希', desc:'MD5 / SHA1 / SHA256', single:true, info:true},
+  {id:'base64-io', cat:'实用', name:'Base64 互转', desc:'文件 ↔ Base64 文本', single:true, b64:true},
+  {id:'watermark', cat:'图片', name:'图片水印', desc:'文字水印（位置/透明度/字号）', single:true, watermark:true},
+  {id:'img-thumb', cat:'图片', name:'批量缩略图', desc:'多图出统一宽度缩略图', multi:true, thumbw:true},
+  {id:'audio-cut', cat:'音视频', name:'音频剪辑', desc:'截取片段（秒）· 需 ffmpeg', single:true, cut:true},
+  {id:'video-cut', cat:'音视频', name:'视频剪辑', desc:'截取片段（秒）· 需 ffmpeg', single:true, cut:true},
+  {id:'video2gif', cat:'音视频', name:'视频转 GIF', desc:'片段转 GIF · 需 ffmpeg', single:true, gif:true},
+  {id:'audio-extract', cat:'音视频', name:'视频提取音频', desc:'抽出 MP3 音轨 · 需 ffmpeg', single:true},
+];
 
-// ---------- 1 compress ----------
-var cFile=null, cImg=null, cBlob=null;
-document.getElementById("c-quality").addEventListener("input", function(e){
-  document.getElementById("c-quality-val").textContent = Number(e.target.value).toFixed(2);
-});
-setupDrop("c-drop","c-file", async function(f){
-  if(!f.type.startsWith("image/")){ document.getElementById("c-info").textContent="请选择图片文件"; return; }
-  cFile=f; cImg=await loadImage(f);
-  document.getElementById("c-preview").src = URL.createObjectURL(f);
-  document.getElementById("c-info").textContent = fileInfo(f, cImg);
-});
-document.getElementById("c-process").addEventListener("click", async function(){
-  if(!cImg){ alert("请先选择图片"); return; }
-  var mime=document.getElementById("c-format").value;
-  var q=parseFloat(document.getElementById("c-quality").value);
-  var wh=capSize(cImg.naturalWidth, cImg.naturalHeight, 4096);
-  var cv=document.createElement("canvas"); cv.width=wh[0]; cv.height=wh[1];
-  var ctx=cv.getContext("2d"); drawWhiteBg(ctx, wh[0], wh[1], mime);
-  ctx.drawImage(cImg, 0, 0, wh[0], wh[1]);
-  cBlob=await canvasToBlob(cv, mime, q);
-  if(!cBlob){ alert("压缩失败"); return; }
-  setPreview(document.getElementById("c-result"), cBlob);
-  document.getElementById("c-result-info").textContent =
-    "压缩后：" + fmtSize(cBlob.size) + "，尺寸 " + wh[0] + " × " + wh[1] +
-    "，原图 " + fmtSize(cFile.size) + " → 节省 " + (100*(1-cBlob.size/cFile.size)).toFixed(1) + "%";
-  document.getElementById("c-download").disabled=false;
-});
-document.getElementById("c-download").addEventListener("click", function(){
-  if(cBlob) downloadBlob(cBlob, outName(cFile, "-compressed", document.getElementById("c-format").value));
-});
+let curCat = '全部', curTool = null, files = [], opt = {};
 
-// ---------- 2 convert ----------
-var fFile=null, fImg=null, fBlob=null;
-setupDrop("f-drop","f-file", async function(f){
-  if(!f.type.startsWith("image/")){ document.getElementById("f-info").textContent="请选择图片文件"; return; }
-  fFile=f; fImg=await loadImage(f);
-  document.getElementById("f-preview").src = URL.createObjectURL(f);
-  document.getElementById("f-info").textContent = fileInfo(f, fImg);
-});
-document.getElementById("f-convert").addEventListener("click", async function(){
-  if(!fImg){ alert("请先选择图片"); return; }
-  var mime=document.getElementById("f-target").value;
-  var wh=capSize(fImg.naturalWidth, fImg.naturalHeight, 4096);
-  var cv=document.createElement("canvas"); cv.width=wh[0]; cv.height=wh[1];
-  var ctx=cv.getContext("2d"); drawWhiteBg(ctx, wh[0], wh[1], mime);
-  ctx.drawImage(fImg, 0, 0, wh[0], wh[1]);
-  fBlob=await canvasToBlob(cv, mime, 0.92);
-  if(!fBlob){ alert("转换失败"); return; }
-  setPreview(document.getElementById("f-result"), fBlob);
-  document.getElementById("f-result-info").textContent =
-    "转换后：" + fmtSize(fBlob.size) + "（" + mime + "），尺寸 " + wh[0] + " × " + wh[1] + "，原图 " + fmtSize(fFile.size);
-  document.getElementById("f-download").disabled=false;
-});
-document.getElementById("f-download").addEventListener("click", function(){
-  if(fBlob) downloadBlob(fBlob, outName(fFile, "-converted", document.getElementById("f-target").value));
-});
+// ---------- 首页渲染 ----------
+function renderHome(){
+  const cats = ['全部', ...new Set(TOOLS.map(t=>t.cat))];
+  $('#cats').innerHTML = cats.map(c=>{
+    const n = c==='全部' ? TOOLS.length : TOOLS.filter(t=>t.cat===c).length;
+    return `<button class="cat ${c===curCat?'on':''}" data-cat="${c}">${c}<b>${n}</b></button>`;
+  }).join('');
+  document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{curCat=b.dataset.cat; renderHome();});
+  const list = curCat==='全部' ? TOOLS : TOOLS.filter(t=>t.cat===curCat);
+  $('#grid').innerHTML = list.map(t=>
+    `<button class="card" data-id="${t.id}"><span class="tag">${t.cat}</span><h3>${t.name}</h3><p>${t.desc}</p></button>`
+  ).join('');
+  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>openTool(c.dataset.id));
+}
 
-// ---------- 3 resize ----------
-var rFile=null, rImg=null, rBlob=null;
-setupDrop("r-drop","r-file", async function(f){
-  if(!f.type.startsWith("image/")){ document.getElementById("r-info").textContent="请选择图片文件"; return; }
-  rFile=f; rImg=await loadImage(f);
-  document.getElementById("r-preview").src = URL.createObjectURL(f);
-  document.getElementById("r-info").textContent = fileInfo(f, rImg);
-});
-document.getElementById("r-process").addEventListener("click", async function(){
-  if(!rImg){ alert("请先选择图片"); return; }
-  var ratio=document.getElementById("r-ratio").value;
-  var wIn=parseInt(document.getElementById("r-width").value, 10);
-  var hIn=parseInt(document.getElementById("r-height").value, 10);
-  var tw, th;
-  if(wIn>0 && hIn>0){ tw=wIn; th=hIn; }
-  else if(ratio!=="orig"){
-    var parts=ratio.split(":"); var rw=parseInt(parts[0],10), rh=parseInt(parts[1],10);
-    tw=Math.min(rImg.naturalWidth, 2048); th=Math.round(tw*rh/rw);
-    if(hIn>0){ th=hIn; tw=Math.round(th*rw/rh); }
-    else if(wIn>0){ tw=wIn; th=Math.round(tw*rh/rw); }
-  } else {
-    tw=rImg.naturalWidth; th=rImg.naturalHeight;
-    if(wIn>0){ tw=wIn; th=Math.round(rImg.naturalHeight*wIn/rImg.naturalWidth); }
-    else if(hIn>0){ th=hIn; tw=Math.round(rImg.naturalWidth*hIn/rImg.naturalHeight); }
+// ---------- 打开工具 ----------
+function openTool(id){
+  curTool = TOOLS.find(t=>t.id===id); files = []; opt = {};
+  $('#toolName').textContent = curTool.name;
+  $('#toolDesc').textContent = curTool.desc + (curTool.nofile ? '' : '（点击下方虚线框选择文件）');
+  $('#homeView').style.display = 'none';
+  $('#toolView').classList.add('on');
+  buildBody();
+  hideResult();
+}
+$('#btnBack').onclick = ()=>{ $('#toolView').classList.remove('on'); $('#homeView').style.display=''; };
+
+function hideResult(){ $('#result').classList.remove('on'); $('#err').classList.remove('on'); $('#busy').classList.remove('on'); }
+
+// ---------- 动态表单 ----------
+function buildBody(){
+  const t = curTool; const b = $('#toolBody'); b.innerHTML = '';
+  if(!t.nofile){
+    b.insertAdjacentHTML('beforeend', `
+    <div class="drop" id="drop">
+      <span class="big">📂</span>
+      <div>点击选择${t.multi?'多个文件':'文件'}</div>
+      <div class="tip">${t.multi?'可多选':'单个文件'} · 不上传公网，本地处理</div>
+      <input type="file" id="fileInput" ${t.multi?'multiple':''} style="display:none" ${acceptOf(t)}>
+      <ul class="flist" id="flist"></ul>
+    </div>`);
+    const drop = $('#drop'), inp = $('#fileInput');
+    drop.onclick = ()=>inp.click();
+    inp.onchange = ()=>{ files = [...inp.files]; showFiles(); };
+    drop.ondragover = e=>{e.preventDefault(); drop.classList.add('hot');};
+    drop.ondragleave = ()=>drop.classList.remove('hot');
+    drop.ondrop = e=>{e.preventDefault(); drop.classList.remove('hot'); files=[...e.dataTransfer.files]; showFiles();};
   }
-  var capped=capSize(tw, th, 4096); tw=capped[0]; th=capped[1];
-  var mode=document.getElementById("r-mode").value;
-  var cv=document.createElement("canvas"); cv.width=tw; cv.height=th;
-  var ctx=cv.getContext("2d"); ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,tw,th);
-  var s=Math.max(tw/rImg.naturalWidth, th/rImg.naturalHeight);
-  var s2=Math.min(tw/rImg.naturalWidth, th/rImg.naturalHeight);
-  if(mode==="cover"){
-    var dw=rImg.naturalWidth*s, dh=rImg.naturalHeight*s;
-    ctx.drawImage(rImg, (tw-dw)/2, (th-dh)/2, dw, dh);
-  } else {
-    var dw2=rImg.naturalWidth*s2, dh2=rImg.naturalHeight*s2;
-    ctx.drawImage(rImg, (tw-dw2)/2, (th-dh2)/2, dw2, dh2);
-  }
-  var mime = rFile.type==="image/png" ? "image/png" : "image/jpeg";
-  rBlob=await canvasToBlob(cv, mime, 0.92);
-  if(!rBlob){ alert("处理失败"); return; }
-  setPreview(document.getElementById("r-result"), rBlob);
-  document.getElementById("r-result-info").textContent =
-    "处理后：" + tw + " × " + th + "（" + mode + "），" + fmtSize(rBlob.size) + "，原图 " + rImg.naturalWidth + " × " + rImg.naturalHeight;
-  document.getElementById("r-download").disabled=false;
-});
-document.getElementById("r-download").addEventListener("click", function(){
-  if(rBlob) downloadBlob(rBlob, outName(rFile, "-resized", "image/jpeg"));
-});
+  const fields = [];
+  if(t.pages) fields.push({label:'页码范围', key:'pages', val:'1-3,5', hint:'逗号分隔，支持范围'});
+  if(t.rotate) fields.push({label:'旋转角度', key:'rotate', radio:[['90','90°'],['180','180°'],['270','270°']]});
+  if(t.quality) fields.push({label:'压缩质量', key:'quality', radio:[['low','省体积'],['mid','均衡'],['high','清晰']]});
+  if(t.imgquality) fields.push({label:'图片质量', key:'quality', val:'70', hint:'1-100'});
+  if(t.maxw) fields.push({label:'最大宽度', key:'maxw', val:'1920', hint:'像素'});
+  if(t.dpi) fields.push({label:'导出 DPI', key:'dpi', val:'150', hint:'72-300'});
+  if(t.password) fields.push({label:t.pwLabel||'PDF 打开密码', key:'password', val:'', hint:'用于加密/解密'});
+  if(t.passwordOpt) fields.push({label:'密码（可选）', key:'password', val:'', hint:'zip 或受保护 PDF 用'});
+  if(t.imgfmt) fields.push({label:'目标格式', key:'target', radio:[['png','PNG'],['jpg','JPG'],['webp','WebP'],['bmp','BMP']]});
+  if(t.width) fields.push({label:'目标宽度', key:'width', val:'1280', hint:'像素，等比缩放'});
+  if(t.thumbw) fields.push({label:'缩略图宽度', key:'thumbw', val:'320', hint:'像素'});
+  if(t.txtfmt) fields.push({label:'目标格式', key:'target', radio:[['json','CSV→JSON'],['csv','JSON→CSV'],['md','CSV→MD']]});
+  if(t.encode) fields.push({label:'目标编码', key:'target', radio:[['utf-8','UTF-8'],['gbk','GBK'],['utf-16','UTF-16']]});
+  if(t.cut) fields.push({label:'开始秒', key:'start', val:'0', hint:'例如 12.5'}, {label:'结束秒', key:'end', val:'10', hint:'大于开始'});
+  if(t.gif) fields.push({label:'开始秒', key:'start', val:'0'}, {label:'结束秒', key:'end', val:'3'},
+    {label:'宽度', key:'width', val:'480'}, {label:'帧率', key:'fps', val:'10'});
+  if(t.watermark) fields.push({label:'水印文字', key:'text', val:'水印'},
+    {label:'位置', key:'pos', radio:[['tl','左上'],['tc','上中'],['tr','右上'],['mc','居中'],['br','右下'],['bl','左下']]},
+    {label:'透明度', key:'opacity', val:'30', hint:'0-255，越大越实'}, {label:'字号', key:'size', val:'36'});
+  if(t.b64) fields.push({label:'方向', key:'mode', radio:[['encode','文件→Base64'],['decode','Base64→文件']]});
+  if(t.clean) fields.push({label:'清洗选项', key:'cleanOpts', multi:['trim 去首尾空白','blank 去空行','dup 去重复行','full2half 全角转半角']});
+  if(t.passgen) fields.push({label:'长度', key:'length', val:'16'},
+    {label:'生成数量', key:'count', val:'5'},
+    {label:'字符集', key:'charsets', multi:['upper 大写','lower 小写','digit 数字','symbol 符号']});
+  renderFields(b, fields);
+}
 
-// ---------- 4 rotate / flip ----------
-var tFile=null, tImg=null, tBlob=null, tRot=0, tFlipH=false, tFlipV=false;
-setupDrop("t-drop","t-file", async function(f){
-  if(!f.type.startsWith("image/")){ document.getElementById("t-info").textContent="请选择图片文件"; return; }
-  tFile=f; tImg=await loadImage(f); tRot=0; tFlipH=false; tFlipV=false;
-  document.getElementById("t-preview").src = URL.createObjectURL(f);
-  document.getElementById("t-info").textContent = fileInfo(f, tImg);
-  renderRotate();
-});
-function renderRotate(){
-  if(!tImg) return;
-  var swap = (tRot % 180 !== 0);
-  var w = swap ? tImg.naturalHeight : tImg.naturalWidth;
-  var h = swap ? tImg.naturalWidth : tImg.naturalHeight;
-  var capped=capSize(w, h, 4096); w=capped[0]; h=capped[1];
-  var cv=document.createElement("canvas"); cv.width=w; cv.height=h;
-  var ctx=cv.getContext("2d");
-  ctx.translate(w/2, h/2);
-  ctx.rotate(tRot*Math.PI/180);
-  ctx.scale(tFlipH?-1:1, tFlipV?-1:1);
-  // Draw the original image centred in rotated space, scaled to fit the canvas.
-  var scale = swap ? w/tImg.naturalHeight : w/tImg.naturalWidth;
-  ctx.drawImage(tImg, -tImg.naturalWidth*scale/2, -tImg.naturalHeight*scale/2, tImg.naturalWidth*scale, tImg.naturalHeight*scale);
-  canvasToBlob(cv, "image/png", 0.92).then(function(b){
-    tBlob=b; setPreview(document.getElementById("t-result"), b);
-    document.getElementById("t-result-info").textContent = "当前：旋转 " + tRot + "°，水平翻转 " + (tFlipH?"是":"否") + "，垂直翻转 " + (tFlipV?"是":"否") + "，尺寸 " + w + " × " + h;
-    document.getElementById("t-download").disabled=false;
+function acceptOf(t){
+  const a = {
+    'pdf-merge':'.pdf', 'pdf-split':'.pdf', 'pdf-extract':'.pdf', 'pdf-rotate':'.pdf',
+    'pdf-compress':'.pdf', 'pdf-decrypt':'.pdf', 'pdf-encrypt':'.pdf', 'pdf-info':'.pdf',
+    'img2pdf':'image/*', 'pdf2img':'.pdf',
+    'img-convert':'image/*', 'img-resize':'image/*', 'img-compress':'image/*',
+    'zip-pack':'', 'zip-unpack':'.zip',
+    'txt-merge':'.txt,.csv,.md,.json,.log', 'txt-convert':'.json,.csv,.txt', 'txt-encode':'.txt,.csv,.log,.md',
+    'txt-clean':'.txt,.csv,.log,.md,.json', 'txt-count':'.txt,.csv,.md,.log,.json',
+    'hash-gen':'', 'base64-io':'',
+    'watermark':'image/*', 'img-thumb':'image/*',
+    'audio-cut':'audio/*', 'video-cut':'video/*', 'video2gif':'video/*', 'audio-extract':'video/*',
+  }[t.id] || '';
+  return a ? `accept="${a}"` : '';
+}
+
+function renderFields(b, fields){
+  if(!fields.length) return;
+  let html = '<div class="opts">';
+  for(const f of fields){
+    html += `<div class="field"><label>${f.label}${f.hint?` <span class="hint">${f.hint}</span>`:''}</label>`;
+    if(f.radio){
+      html += `<div class="radio-row" data-key="${f.key}">` +
+        f.radio.map(([v, l], i)=>`<button type="button" data-v="${v}" class="${i===0?'on':''}">${l}</button>`).join('') + '</div>';
+      opt[f.key] = f.radio[0][0];
+    }else if(f.multi){
+      html += `<div data-key="${f.key}" class="chkwrap">` +
+        f.multi.map(m=>{const [v,l]=m.split(' '); return `<label class="chk"><input type="checkbox" data-v="${v}" ${['trim','upper','lower','digit'].includes(v)?'checked':''}>${l}</label>`;}).join('') + '</div>';
+      opt[f.key] = f.multi.map(m=>m.split(' ')[0]);
+    }else{
+      html += `<input data-key="${f.key}" value="${f.val ?? ''}" ${f.key==='password'?'type="password" placeholder="必填"':''}>`;
+      opt[f.key] = f.val ?? '';
+    }
+    html += '</div>';
+  }
+  html += '</div>';
+  b.insertAdjacentHTML('beforeend', html);
+  b.querySelectorAll('.radio-row').forEach(row=>{
+    row.querySelectorAll('button').forEach(btn=>{
+      btn.onclick = ()=>{
+        row.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+        btn.classList.add('on'); opt[row.dataset.key] = btn.dataset.v;
+      };
+    });
+  });
+  b.querySelectorAll('.chkwrap input[type=checkbox]').forEach(c=>{
+    c.onchange = ()=>{ const wrap = c.closest('[data-key]');
+      const vs = [...wrap.querySelectorAll('input:checked')].map(x=>x.dataset.v);
+      opt[wrap.dataset.key] = vs;
+    };
+  });
+  b.querySelectorAll('input[data-key]:not([type=checkbox])').forEach(inp=>{
+    inp.oninput = ()=>{ opt[inp.dataset.key] = inp.value; };
   });
 }
-document.getElementById("t-rot90").addEventListener("click", function(){ if(!tImg) return alert("请先选择图片"); tRot=(tRot+90)%360; renderRotate(); });
-document.getElementById("t-rot180").addEventListener("click", function(){ if(!tImg) return alert("请先选择图片"); tRot=(tRot+180)%360; renderRotate(); });
-document.getElementById("t-rot270").addEventListener("click", function(){ if(!tImg) return alert("请先选择图片"); tRot=(tRot+270)%360; renderRotate(); });
-document.getElementById("t-flip-h").addEventListener("click", function(){ if(!tImg) return alert("请先选择图片"); tFlipH=!tFlipH; renderRotate(); });
-document.getElementById("t-flip-v").addEventListener("click", function(){ if(!tImg) return alert("请先选择图片"); tFlipV=!tFlipV; renderRotate(); });
-document.getElementById("t-reset").addEventListener("click", function(){ if(!tImg) return; tRot=0; tFlipH=false; tFlipV=false; renderRotate(); });
-document.getElementById("t-download").addEventListener("click", function(){
-  if(tBlob) downloadBlob(tBlob, outName(tFile, "-rotated", "image/png"));
-});
 
-// ---------- 5 watermark ----------
-var wFile=null, wImg=null, wBlob=null, wPos="br";
-document.getElementById("w-size").addEventListener("input", function(e){
-  document.getElementById("w-size-val").textContent = e.target.value + "px";
-});
-document.getElementById("w-opacity").addEventListener("input", function(e){
-  document.getElementById("w-opacity-val").textContent = Number(e.target.value).toFixed(2);
-});
-document.querySelectorAll(".w-pos-btn").forEach(function(btn){
-  btn.addEventListener("click", function(){
-    document.querySelectorAll(".w-pos-btn").forEach(function(b){b.classList.remove("active");});
-    btn.classList.add("active");
-    wPos = btn.dataset.pos;
-    document.getElementById("w-info").textContent = "位置已选：" + btn.textContent + "（" + wPos + "）。点“加水印”预览。";
-  });
-});
-setupDrop("w-drop","w-file", async function(f){
-  if(!f.type.startsWith("image/")){ document.getElementById("w-info").textContent="请选择图片文件"; return; }
-  wFile=f; wImg=await loadImage(f);
-  document.getElementById("w-preview").src = URL.createObjectURL(f);
-  document.getElementById("w-info").textContent = fileInfo(f, wImg);
-});
-document.getElementById("w-process").addEventListener("click", async function(){
-  if(!wImg){ alert("请先选择图片"); return; }
-  var text=document.getElementById("w-text").value || "工具站";
-  var size=parseInt(document.getElementById("w-size").value,10);
-  var op=parseFloat(document.getElementById("w-opacity").value);
-  var color=document.getElementById("w-color").value;
-  var wh=capSize(wImg.naturalWidth, wImg.naturalHeight, 4096);
-  var cv=document.createElement("canvas"); cv.width=wh[0]; cv.height=wh[1];
-  var ctx=cv.getContext("2d"); ctx.drawImage(wImg, 0, 0, wh[0], wh[1]);
-  ctx.globalAlpha=op; ctx.fillStyle=color;
-  ctx.font="bold " + size + "px sans-serif";
-  var pad=24, x, y;
-  var col=wPos[1], row=wPos[0];
-  if(col==="l"){ ctx.textAlign="left"; x=pad; }
-  else if(col==="c"){ ctx.textAlign="center"; x=wh[0]/2; }
-  else { ctx.textAlign="right"; x=wh[0]-pad; }
-  if(row==="t"){ ctx.textBaseline="top"; y=pad; }
-  else if(row==="m"){ ctx.textBaseline="middle"; y=wh[1]/2; }
-  else { ctx.textBaseline="bottom"; y=wh[1]-pad; }
-  ctx.fillText(text, x, y);
-  ctx.globalAlpha=1;
-  var mime = wFile.type==="image/png" ? "image/png" : "image/jpeg";
-  wBlob=await canvasToBlob(cv, mime, 0.92);
-  if(!wBlob){ alert("加水印失败"); return; }
-  setPreview(document.getElementById("w-result"), wBlob);
-  document.getElementById("w-result-info").textContent = "已加水印：“" + text + "”，字号 " + size + "px，不透明度 " + op + "，位置 " + wPos;
-  document.getElementById("w-download").disabled=false;
-});
-document.getElementById("w-download").addEventListener("click", function(){
-  if(wBlob) downloadBlob(wBlob, outName(wFile, "-watermarked", "image/jpeg"));
-});
+function showFiles(){
+  $('#flist').innerHTML = files.map((f,i)=>
+    `<li><span>${escapeHtml(f.name)}</span><span class="sz">${fmtSize(f.size)}</span><button data-i="${i}">移除</button></li>`).join('');
+  $('#drop').classList.toggle('has', files.length>0);
+  $('#flist').querySelectorAll('button').forEach(b=>b.onclick=()=>{files.splice(+b.dataset.i,1); showFiles();});
+}
+function fmtSize(n){ if(n>1048576) return (n/1048576).toFixed(1)+' MB'; if(n>1024) return (n/1024).toFixed(1)+' KB'; return n+' B'; }
+function escapeHtml(s){ return s.replace(/[&<>"]/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
 
-// ---------- 6 hash ----------
-var hFile=null;
-setupDrop("h-drop","h-file", async function(f){
-  hFile=f;
-  document.getElementById("h-info").textContent = fileInfo(f, null);
-  document.getElementById("h-sha256").textContent="—";
-  document.getElementById("h-sha1").textContent="—";
-  document.getElementById("h-imginfo").textContent="";
-  if(f.type.startsWith("image/")){
-    try{
-      var img=await loadImage(f);
-      document.getElementById("h-imginfo").textContent="图片信息：尺寸 " + img.naturalWidth + " × " + img.naturalHeight + "，格式 " + (f.type || "未知");
-    }catch(e){ document.getElementById("h-imginfo").textContent="图片信息：无法读取尺寸（" + e.message + "）"; }
-  } else {
-    document.getElementById("h-imginfo").textContent="非图片文件，仅计算哈希。";
+// ---------- 调用 ----------
+$('#btnGo').onclick = async ()=>{
+  const t = curTool;
+  if(!t.nofile && files.length===0){ showErr('请先选择文件'); return; }
+  if((t.password) && !opt.password){ showErr('请输入密码'); return; }
+  hideResult(); $('#busy').classList.add('on');
+  try{
+    const fd = new FormData();
+    if(!t.nofile) files.forEach(f=>fd.append('files', f) || fd.append('file', f));
+    // 注意：多文件接口用 files，单文件用 file —— 上面两个 append 只应有一个
+    if(!t.nofile){ fd.delete('files'); fd.delete('file');
+      if(t.single) fd.append('file', files[0]); else files.forEach(f=>fd.append('files', f)); }
+    for(const k in opt){
+      if(k==='cleanOpts') fd.append('opts', (opt[k]||[]).join(','));
+      else if(k==='charsets'){ ['upper','lower','digit','symbol'].forEach(c=>fd.append(c, (opt[k]||[]).includes(c)));}
+      else fd.append(k, opt[k]);
+    }
+    if(t.id==='pass-gen'){ // 无文件工具直接 GET 参数
+      const q = new URLSearchParams();
+      for(const k in opt) q.append(k, opt[k]);
+      ['upper','lower','digit','symbol'].forEach(c=>q.append(c, (opt.charsets||[]).includes(c)));
+      const r = await fetch(`/api/pass-gen?${q}`); await handleJson(r); return;
+    }
+    const r = await fetch(`/api/${t.id}`, {method:'POST', body:fd});
+    if(!r.ok){
+      let msg = `HTTP ${r.status}`;
+      try{ const j = await r.json(); msg = j.detail || JSON.stringify(j); }catch(e){}
+      throw new Error(msg);
+    }
+    const ct = r.headers.get('content-type') || '';
+    if(ct.includes('json')) await handleJson(r);
+    else await handleFile(r);
+  }catch(e){
+    showErr(String(e.message || e));
+  }finally{
+    $('#busy').classList.remove('on');
   }
-});
-function hex(buf){ return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join(""); }
-document.getElementById("h-compute").addEventListener("click", async function(){
-  if(!hFile){ alert("请先选择文件"); return; }
-  if(!window.crypto || !crypto.subtle){ alert("当前环境不支持 crypto.subtle（需要 HTTPS 或 localhost）"); return; }
-  document.getElementById("h-sha256").textContent="计算中…";
-  document.getElementById("h-sha1").textContent="计算中…";
-  var buf=await hFile.arrayBuffer();
-  var d256=await crypto.subtle.digest("SHA-256", buf);
-  var d1=await crypto.subtle.digest("SHA-1", buf);
-  document.getElementById("h-sha256").textContent=hex(d256);
-  document.getElementById("h-sha1").textContent=hex(d1);
-});
-function copyText(elId){
-  var t=document.getElementById(elId).textContent;
-  if(!t || t==="—"){ alert("还没有可复制的哈希，先点“计算哈希”"); return; }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(t).then(function(){ alert("已复制"); });
-  } else {
-    var ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select();
-    document.execCommand("copy"); ta.remove(); alert("已复制");
+};
+
+async function handleJson(r){
+  const j = await r.json();
+  $('#result').classList.add('on');
+  if(curTool.id==='pass-gen'){
+    $('#rbox').innerHTML = `<h4>✅ 生成结果</h4><pre>${j.passwords.join('\n')}</pre>`;
+  }else if(curTool.id==='txt-count'){
+    $('#rbox').innerHTML = `<h4>✅ 统计结果</h4><table class="kv">
+      <tr><td>字符数</td><td>${j.chars}</td></tr><tr><td>不含空格</td><td>${j.charsNoSpace}</td></tr>
+      <tr><td>词数</td><td>${j.words}</td></tr><tr><td>行数</td><td>${j.lines}</td></tr>
+      <tr><td>段落数</td><td>${j.paras}</td></tr><tr><td>阅读时长</td><td>约 ${j.readMin} 分钟</td></tr></table>`;
+  }else{
+    const rows = Object.entries(j).map(([k,v])=>`<tr><td>${k}</td><td>${escapeHtml(String(v).slice(0,120))}</td></tr>`).join('');
+    $('#rbox').innerHTML = `<h4>✅ 处理结果</h4><table class="kv">${rows}</table>`;
   }
 }
-document.getElementById("h-copy256").addEventListener("click", function(){ copyText("h-sha256"); });
-document.getElementById("h-copy1").addEventListener("click", function(){ copyText("h-sha1"); });
+
+let lastBlob = null, lastName = '';
+async function handleFile(r){
+  const blob = await r.blob();
+  lastBlob = blob;
+  const cd = r.headers.get('content-disposition') || '';
+  const m = /filename="([^"]+)"/.exec(cd);
+  lastName = m ? decodeURIComponent(escape(m[1])) : 'result.bin';
+  $('#result').classList.add('on');
+  $('#rbox').innerHTML = `<h4>✅ 完成 · ${fmtSize(blob.size)}</h4>
+    <div class="rbtns"><a href="#" id="dlLink">⬇ 下载 ${escapeHtml(lastName)}</a></div>`;
+  $('#dlLink').onclick = e=>{ e.preventDefault(); saveBlob(); };
+}
+function saveBlob(){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(lastBlob); a.download = lastName;
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+}
+function showErr(m){ $('#err').textContent = '⚠ ' + m; $('#err').classList.add('on'); }
+
+renderHome();
 </script>
 </body>
 </html>

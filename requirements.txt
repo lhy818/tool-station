@@ -1,2 +1,7 @@
-flask==3.1.0
-waitress==3.0.2
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.9
+pymupdf>=1.24
+pikepdf>=9
+pillow>=10
+segno>=1.5
